@@ -1,0 +1,37 @@
+stages:
+  - test
+
+.gcp_oidc_auth:
+  image: google/cloud-sdk:slim
+  id_tokens:
+    GCP_OIDC_TOKEN:
+      aud: "//iam.googleapis.com/${PROVIDER_ID}"
+  tags:
+    - hva 
+  script:
+    - TOKEN_FILE="$(pwd)/.gcp_oidc_token"
+    - CREDS_FILE="$(pwd)/.gcp_creds.json"
+    - echo "${GCP_OIDC_TOKEN}" > "${TOKEN_FILE}"
+    - gcloud iam workload-identity-pools create-cred-config "${PROVIDER_ID}"
+      --service-account="${SERVICE_ACCOUNT}"
+      --output-file="${CREDS_FILE}"
+      --credential-source-file="${TOKEN_FILE}"
+    - export GOOGLE_APPLICATION_CREDENTIALS="${CREDS_FILE}"
+    - gcloud auth login --cred-file="${CREDS_FILE}"
+    - gcloud auth list
+    - gcloud config set project "${PROJECT_ID}"
+
+test_gcp_oidc_auth:
+  stage: test
+  needs: []
+  tags:
+    - hva
+  extends:
+    - .gcp_oidc_auth
+ 
+
+ 
+
+
+
+  

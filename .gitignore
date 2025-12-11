@@ -1,0 +1,8 @@
+terraform-setup/terraform.tfvars
+terraform-setup/.terraform
+terraform-setup/.terraform.lock.hcl
+terraform-setup/terraform.tfstate
+terraform-setup/terraform.tfstate.backup
+
+
+.idea

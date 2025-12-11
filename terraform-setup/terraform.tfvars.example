@@ -1,0 +1,17 @@
+# terraform.tfvars.example
+# Copy this to 'terraform.tfvars' and fill in your values.
+
+project_id = "gcp-427810"
+
+gitlab_project_path = ""
+
+# --- Optional Overrides ---
+#
+# gitlab_issuer_uri = "https://gitlab.com"
+#
+# ci_roles = [
+#   "roles/artifactregistry.writer",
+#   "roles/run.admin",
+#   "roles/storage.admin",
+#   "roles/secretmanager.admin"
+# ]
